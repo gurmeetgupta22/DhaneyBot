@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>DhaneyBot — System Overview</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+    :root {
+      --bg: #07090e;
+      --s1: #0f1117;
+      --s2: #161b24;
+      --b1: rgba(255, 255, 255, 0.07);
+      --b2: rgba(255, 255, 255, 0.13);
+      --tx: #dfe3ec;
+      --mu: #5a6478;
+      --mu2: #8492a6;
+      --gn: #1db954;
+      --rd: #e8415a;
+      --am: #f0a500;
+      --bl: #3d8ef0;
+      --pu: #9d6cf0;
+      --cy: #00c4cc;
+      --mn: 'Space Mono', monospace;
+      --sn: 'DM Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--tx);
+      font-family: var(--sn);
+      font-size: 15px;
+      line-height: 1.7
+    }
+
+    /* HERO */
+    .hero {
+      padding: 64px 48px 48px;
+      border-bottom: 1px solid var(--b1);
+      max-width: 1100px;
+      margin: 0 auto
+    }
+
+    .hero-tag {
+      font-family: var(--mn);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gn);
+      margin-bottom: 16px
+    }
+
+    .hero-title {
+      font-size: 42px;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #dfe3ec 0%, #8492a6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--mu2);
+      max-width: 600px;
+      line-height: 1.7;
+      margin-bottom: 32px
+    }
+
+    .hero-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .hp {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 20px;
+      letter-spacing: .03em
+    }
+
+    .hp-gn {
+      background: rgba(29, 185, 84, .12);
+      color: var(--gn);
+      border: 1px solid rgba(29, 185, 84, .25)
+    }
+
+    .hp-bl {
+      background: rgba(61, 142, 240, .12);
+      color: var(--bl);
+      border: 1px solid rgba(61, 142, 240, .25)
+    }
+
+    .hp-pu {
+      background: rgba(157, 108, 240, .12);
+      color: var(--pu);
+      border: 1px solid rgba(157, 108, 240, .25)
+    }
+
+    .hp-am {
+      background: rgba(240, 165, 0, .12);
+      color: var(--am);
+      border: 1px solid rgba(240, 165, 0, .25)
+    }
+
+    /* LAYOUT */
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 48px
+    }
+
+    .section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--b1)
+    }
+
+    .section:last-child {
+      border-bottom: none
+    }
+
+    .sec-label {
+      font-family: var(--mn);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gn);
+      margin-bottom: 8px
+    }
+
+    .sec-title {
+      font-size: 26px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--tx)
+    }
+
+    .sec-sub {
+      font-size: 15px;
+      color: var(--mu2);
+      max-width: 680px;
+      margin-bottom: 32px
+    }
+
+    /* CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px
+    }
+
+    .cards-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px
+    }
+
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px
+    }
+
+    .card {
+      background: var(--s1);
+      border: 1px solid var(--b1);
+      border-radius: 12px;
+      padding: 20px 22px
+    }
+
+    .card-icon {
+      font-size: 22px;
+      margin-bottom: 12px;
+      display: block
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--tx);
+      margin-bottom: 6px
+    }
+
+    .card-body {
+      font-size: 13px;
+      color: var(--mu2);
+      line-height: 1.65
+    }
+
+    .card-accent {
+      border-left: 3px solid
+    }
+
+    .ca-gn {
+      border-color: var(--gn)
+    }
+
+    .ca-bl {
+      border-color: var(--bl)
+    }
+
+    .ca-pu {
+      border-color: var(--pu)
+    }
+
+    .ca-am {
+      border-color: var(--am)
+    }
+
+    .ca-rd {
+      border-color: var(--rd)
+    }
+
+    /* TIER CARDS */
+    .tier-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px
+    }
+
+    .tier-card {
+      background: var(--s1);
+      border-radius: 12px;
+      padding: 22px;
+      border: 1px solid var(--b1);
+      position: relative;
+      overflow: hidden
+    }
+
+    .tier-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px
+    }
+
+    .t1::before {
+      background: var(--pu)
+    }
+
+    .t2::before {
+      background: var(--bl)
+    }
+
+    .t3::before {
+      background: var(--gn)
+    }
+
+    .tier-num {
+      font-family: var(--mn);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 6px
+    }
+
+    .t1 .tier-num {
+      color: var(--pu)
+    }
+
+    .t2 .tier-num {
+      color: var(--bl)
+    }
+
+    .t3 .tier-num {
+      color: var(--gn)
+    }
+
+    .tier-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px
+    }
+
+    .tier-range {
+      font-family: var(--mn);
+      font-size: 12px;
+      color: var(--mu2);
+      margin-bottom: 14px
+    }
+
+    .tier-items {
+      list-style: none;
+      font-size: 13px;
+      color: var(--mu2);
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .tier-items li::before {
+      content: '→ ';
+      color: var(--mu)
+    }
+
+    .tier-stat {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-top: 1px solid var(--b1);
+      margin-top: 12px;
+      font-size: 12px
+    }
+
+    .ts-label {
+      color: var(--mu)
+    }
+
+    .ts-val {
+      font-family: var(--mn);
+      font-weight: 700
+    }
+
+    /* MIND CARDS */
+    .mind-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .mind {
+      background: var(--s1);
+      border: 1px solid var(--b1);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start
+    }
+
+    .mind-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mn);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0
+    }
+
+    .mind-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--tx);
+      margin-bottom: 3px
+    }
+
+    .mind-role {
+      font-size: 11px;
+      color: var(--mu2);
+      margin-bottom: 5px
+    }
+
+    .mind-rule {
+      font-size: 12px;
+      color: var(--mu2);
+      line-height: 1.5
+    }
+
+    /* INTEGRATION ROW */
+    .int-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px
+    }
+
+    .int-card {
+      background: var(--s1);
+      border: 1px solid var(--b1);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center
+    }
+
+    .int-name {
+      font-family: var(--mn);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px
+    }
+
+    .int-role {
+      font-size: 11px;
+      color: var(--mu2);
+      margin-bottom: 8px
+    }
+
+    .int-tag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 10px
+    }
+
+    /* SCHEDULE TABLE */
+    .sched {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    .sched th {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--mu);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 8px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--b1)
+    }
+
+    .sched td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--b1);
+      font-size: 13px
+    }
+
+    .sched tr:last-child td {
+      border-bottom: none
+    }
+
+    .badge {
+      display: inline-flex;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px
+    }
+
+    .b-gn {
+      background: rgba(29, 185, 84, .12);
+      color: var(--gn)
+    }
+
+    .b-am {
+      background: rgba(240, 165, 0, .12);
+      color: var(--am)
+    }
+
+    .b-rd {
+      background: rgba(232, 65, 90, .12);
+      color: var(--rd)
+    }
+
+    .b-mu {
+      background: var(--s2);
+      color: var(--mu2)
+    }
+
+    /* FILE TABLE */
+    .ftable {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    .ftable th {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--mu);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 8px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--b2);
+      background: var(--s2)
+    }
+
+    .ftable td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--b1);
+      font-size: 13px;
+      vertical-align: top
+    }
+
+    .ftable tr:last-child td {
+      border-bottom: none
+    }
+
+    .ftable tr:hover td {
+      background: rgba(255, 255, 255, 0.02)
+    }
+
+    .fname {
+      font-family: var(--mn);
+      font-size: 12px;
+      color: var(--bl);
+      font-weight: 700
+    }
+
+    .ftype {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-left: 6px
+    }
+
+    .ft-core {
+      background: rgba(29, 185, 84, .12);
+      color: var(--gn)
+    }
+
+    .ft-svc {
+      background: rgba(61, 142, 240, .12);
+      color: var(--bl)
+    }
+
+    .ft-dash {
+      background: rgba(157, 108, 240, .12);
+      color: var(--pu)
+    }
+
+    .ft-cfg {
+      background: rgba(240, 165, 0, .12);
+      color: var(--am)
+    }
+
+    .ft-log {
+      background: rgba(232, 65, 90, .12);
+      color: var(--rd)
+    }
+
+    /* OUTCOME */
+    .compound-table {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    .compound-table th {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--mu);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 8px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--b1)
+    }
+
+    .compound-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--b1);
+      font-size: 13px;
+      font-family: var(--mn)
+    }
+
+    .compound-table tr:last-child td {
+      border-bottom: none
+    }
+
+    .hl {
+      color: var(--gn);
+      font-weight: 700
+    }
+
+    /* FLOW */
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 20px;
+      background: var(--s2);
+      border-radius: 10px;
+      border: 1px solid var(--b1)
+    }
+
+    .flow-step {
+      background: var(--s1);
+      border: 1px solid var(--b1);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12px;
+      text-align: center;
+      min-width: 110px
+    }
+
+    .flow-arrow {
+      color: var(--mu);
+      font-family: var(--mn);
+      font-size: 14px
+    }
+
+    .flow-step-title {
+      font-weight: 600;
+      color: var(--tx);
+      margin-bottom: 2px;
+      font-size: 12px
+    }
+
+    .flow-step-sub {
+      font-size: 11px;
+      color: var(--mu2)
+    }
+
+    /* RISK TABLE */
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px
+    }
+
+    .risk-card {
+      background: var(--s1);
+      border: 1px solid var(--b1);
+      border-radius: 10px;
+      padding: 16px 18px
+    }
+
+    .risk-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--mu);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 5px
+    }
+
+    .risk-val {
+      font-family: var(--mn);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 3px
+    }
+
+    .risk-desc {
+      font-size: 12px;
+      color: var(--mu2)
+    }
+
+    /* FOOTER */
+    .footer {
+      padding: 32px 48px;
+      border-top: 1px solid var(--b1);
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px
+    }
+
+    .footer-logo {
+      font-family: var(--mn);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gn)
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--mu2)
+    }
+
+    @media(max-width:800px) {
+      .hero {
+        padding: 40px 24px 32px
+      }
+
+      .wrap {
+        padding: 0 24px
+      }
+
+      .cards,
+      .cards-4,
+      .tier-row,
+      .int-grid,
+      .mind-grid,
+      .risk-grid {
+        grid-template-columns: 1fr
+      }
+
+      .hero-title {
+        font-size: 28px
+      }
+
+      .flow {
+        flex-direction: column
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">System overview · DhaneyBot v4</div>
+    <h1 class="hero-title">Autonomous AI<br>Trading Agent</h1>
+    <p class="hero-sub">
+      A fully autonomous three-tier trading system that scans US markets,
+      makes AI-powered decisions using five legendary investor personas,
+      and executes real trades — running 24/7 with no human intervention required.
+    </p>
+    <div class="hero-pills">
+      <span class="hp hp-gn">Fully automated</span>
+      <span class="hp hp-bl">3-tier strategy</span>
+      <span class="hp hp-pu">AI Council of Five</span>
+      <span class="hp hp-am">Regime-aware</span>
+      <span class="hp hp-gn">Dynamic capital</span>
+      <span class="hp hp-bl">Windows service</span>
+      <span class="hp hp-pu">Phone alerts</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- WHAT IT IS -->
+    <div class="section">
+      <div class="sec-label">What it is</div>
+      <h2 class="sec-title">One system. Three strategies. Runs while you sleep.</h2>
+      <p class="sec-sub">
+        DhaneyBot is a Python-based algorithmic trading agent that connects to Dhan (an Indian broker),
+        scans the market every 5–15 minutes during trading hours, and uses Claude AI to decide
+        what to buy, hold, or sell — then executes those orders automatically.
+      </p>
+
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-step-title">Finviz Scanner</div>
+          <div class="flow-step-sub">Live penny movers</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-step-title">Alpha Engine</div>
+          <div class="flow-step-sub">8-signal scoring</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-step-title">Regime Engine</div>
+          <div class="flow-step-sub">Market condition</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-step-title">Council of Five</div>
+          <div class="flow-step-sub">Claude AI votes</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-step-title">Dhan API</div>
+          <div class="flow-step-sub">Trade execution</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-step-title">Risk Monitor</div>
+          <div class="flow-step-sub">Stop / trail / take</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-step-title">Dashboard</div>
+          <div class="flow-step-sub">Live visibility</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THREE TIERS -->
+    <div class="section">
+      <div class="sec-label">Strategy</div>
+      <h2 class="sec-title">Three-tier universe</h2>
+      <p class="sec-sub">
+        Capital is split across three stock tiers based on current market regime.
+        In a bull market it leans into high-volatility penny stocks.
+        In a bear market it retreats into defensive ETFs and blue chips.
+      </p>
+      <div class="tier-row">
+        <div class="tier-card t1">
+          <div class="tier-num">Tier 1</div>
+          <div class="tier-title">Penny stocks</div>
+          <div class="tier-range">$0.50 — $10.00</div>
+          <ul class="tier-items">
+            <li>Scanned live from Finviz every cycle</li>
+            <li>Short squeeze candidates</li>
+            <li>Gap-and-go setups</li>
+            <li>FDA / contract catalyst plays</li>
+            <li>Low float, high relative volume</li>
+          </ul>
+          <div class="tier-stat">
+            <span class="ts-label">Stop loss</span>
+            <span class="ts-val" style="color:var(--rd)">-8%</span>
+          </div>
+          <div class="tier-stat">
+            <span class="ts-label">Take profit</span>
+            <span class="ts-val" style="color:var(--gn)">+35%</span>
+          </div>
+          <div class="tier-stat">
+            <span class="ts-label">Trailing stop</span>
+            <span class="ts-val" style="color:var(--am)">12%</span>
+          </div>
+        </div>
+        <div class="tier-card t2">
+          <div class="tier-num">Tier 2</div>
+          <div class="tier-title">Small caps</div>
+          <div class="tier-range">$10.00 — $50.00</div>
+          <ul class="tier-items">
+            <li>Fixed universe of 30 growth stocks</li>
+            <li>PLTR, COIN, RBLX, SOFI, HOOD</li>
+            <li>Biotech with catalysts (CRSP, EDIT)</li>
+            <li>Clean energy and fintech</li>
+            <li>Momentum + GARP fundamentals</li>
+          </ul>
+          <div class="tier-stat">
+            <span class="ts-label">Stop loss</span>
+            <span class="ts-val" style="color:var(--rd)">-6%</span>
+          </div>
+          <div class="tier-stat">
+            <span class="ts-label">Take profit</span>
+            <span class="ts-val" style="color:var(--gn)">+20%</span>
+          </div>
+          <div class="tier-stat">
+            <span class="ts-label">Trailing stop</span>
+            <span class="ts-val" style="color:var(--am)">9%</span>
+          </div>
+        </div>
+        <div class="tier-card t3">
+          <div class="tier-num">Tier 3</div>
+          <div class="tier-title">Blue chip / ETF</div>
+          <div class="tier-range">$50.00+</div>
+          <ul class="tier-items">
+            <li>AAPL, MSFT, NVDA, GOOGL, AMZN</li>
+            <li>SPY, QQQ, IWM broad ETFs</li>
+            <li>GLD, TLT — defensive hedges</li>
+            <li>Sector ETFs: XLK, XLF, XLE</li>
+            <li>Capital preservation in BEAR/CRASH</li>
+          </ul>
+          <div class="tier-stat">
+            <span class="ts-label">Stop loss</span>
+            <span class="ts-val" style="color:var(--rd)">-4%</span>
+          </div>
+          <div class="tier-stat">
+            <span class="ts-label">Take profit</span>
+            <span class="ts-val" style="color:var(--gn)">+12%</span>
+          </div>
+          <div class="tier-stat">
+            <span class="ts-label">Trailing stop</span>
+            <span class="ts-val" style="color:var(--am)">6%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REGIME ENGINE -->
+    <div class="section">
+      <div class="sec-label">Regime engine</div>
+      <h2 class="sec-title">Market conditions drive capital allocation</h2>
+      <p class="sec-sub">
+        Every 30 minutes the agent reads SPY trend, VIX volatility, IWM breadth,
+        and 20-day momentum. It classifies the market into one of four regimes
+        and shifts capital allocation automatically.
+      </p>
+      <div class="cards-4">
+        <div class="card card-accent ca-gn">
+          <div class="card-title" style="color:var(--gn)">BULL</div>
+          <div class="card-body">
+            SPY uptrend · VIX low · breadth strong<br><br>
+            T1: <strong>60%</strong> · T2: <strong>30%</strong> · T3: <strong>10%</strong><br><br>
+            Maximum aggression. Penny stocks and small caps dominate.
+          </div>
+        </div>
+        <div class="card card-accent ca-bl">
+          <div class="card-title" style="color:var(--bl)">NEUTRAL</div>
+          <div class="card-body">
+            Mixed signals · moderate VIX<br><br>
+            T1: <strong>35%</strong> · T2: <strong>40%</strong> · T3: <strong>25%</strong><br><br>
+            Balanced across all tiers. Selective on quality.
+          </div>
+        </div>
+        <div class="card card-accent ca-am">
+          <div class="card-title" style="color:var(--am)">BEAR</div>
+          <div class="card-body">
+            SPY downtrend · VIX elevated<br><br>
+            T1: <strong>10%</strong> · T2: <strong>30%</strong> · T3: <strong>60%</strong><br><br>
+            Defensive. Shifts into ETFs and blue chips.
+          </div>
+        </div>
+        <div class="card card-accent ca-rd">
+          <div class="card-title" style="color:var(--rd)">CRASH</div>
+          <div class="card-body">
+            VIX extreme · SPY collapsing<br><br>
+            T1: <strong>0%</strong> · T2: <strong>0%</strong> · T3: <strong>100%</strong><br><br>
+            Capital preservation only. No penny stocks.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALPHA SCORING -->
+    <div class="section">
+      <div class="sec-label">Alpha engine</div>
+      <h2 class="sec-title">8 legitimate trading edges</h2>
+      <p class="sec-sub">
+        Every stock is scored across 8 signals before the AI sees it.
+        Only stocks above 0.45/1.0 are passed to the Council.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-title">01 · Relative volume (30%)</div>
+          <div class="card-body">The #1 signal. Normal volume = noise. 3x+ volume means something is happening. FUSE had
+            19.7x on its first detection. This single metric catches most big moves early.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">02 · Price momentum (25%)</div>
+          <div class="card-body">1-day, 5-day, and 20-day return scoring. Stocks already moving tend to keep moving.
+            Weighted so short-term momentum matters most for penny stocks.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">03 · News catalyst (25%)</div>
+          <div class="card-body">Scans Yahoo Finance headlines for FDA approvals, contracts, earnings beats, mergers,
+            partnerships. 90% of major moves have a catalyst. No catalyst = low score.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">04 · Technical indicators (20%)</div>
+          <div class="card-body">RSI 40–65 sweet spot. MACD bullish crossover. Bollinger Band squeeze (compressed bands
+            = coiled spring). Combined into a single technical score.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">05 · Short squeeze score</div>
+          <div class="card-body">High short float + rising price + volume = forced buying feedback loop. Scores 0–1. GME
+            and AMC were classic examples. Adds bonus to overall alpha score when &gt;0.6.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">06 · Gap detection</div>
+          <div class="card-body">Stocks that gap up 10%+ pre-market on news and hold the gap at open tend to continue.
+            Gap-and-go adds a bonus to alpha score. Sykes and Tudor Jones weight this heavily.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">07 · 52-week high proximity</div>
+          <div class="card-body">Counter-intuitive but statistically proven: stocks breaking to new 52-week highs
+            outperform. No overhead resistance. Adds bonus when within 8% of high on volume.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">08 · Float analysis</div>
+          <div class="card-body">Low float (under 20M shares) means tiny supply. Big volume into tiny supply = explosive
+            price moves. Used primarily for Tier 1 penny stocks.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COUNCIL OF FIVE -->
+    <div class="section">
+      <div class="sec-label">AI decision engine</div>
+      <h2 class="sec-title">The Council of Five</h2>
+      <p class="sec-sub">
+        Top candidates are sent to Claude AI which debates each stock as five
+        legendary investor personas simultaneously. Minimum 68% consensus required.
+        Any mind can veto a trade outright.
+      </p>
+      <div class="mind-grid">
+        <div class="mind">
+          <div class="mind-avatar" style="background:rgba(29,185,84,.15);color:var(--gn)">WB</div>
+          <div>
+            <div class="mind-name">Warren Buffett</div>
+            <div class="mind-role">Quality · Moats · Long-term value</div>
+            <div class="mind-rule">Buys dominant franchises with pricing power. Vetoes speculative hype with no
+              competitive advantage. Tier 3 specialist.</div>
+          </div>
+        </div>
+        <div class="mind">
+          <div class="mind-avatar" style="background:rgba(61,142,240,.15);color:var(--bl)">JS</div>
+          <div>
+            <div class="mind-name">Jim Simons</div>
+            <div class="mind-role">Quant · Statistical edge · Patterns</div>
+            <div class="mind-rule">Pure RSI, MACD, volume pattern analysis. Vetoes RSI &gt;78 buys and declining volume
+              during price rises. Works all tiers.</div>
+          </div>
+        </div>
+        <div class="mind">
+          <div class="mind-avatar" style="background:rgba(240,165,0,.15);color:var(--am)">PT</div>
+          <div>
+            <div class="mind-name">Paul Tudor Jones</div>
+            <div class="mind-role">Macro · Momentum · Trend following</div>
+            <div class="mind-rule">Never fights the tape. In BULL regime favours T1/T2. In BEAR regime shifts to T3
+              ETFs. Vetoes buying into downtrends.</div>
+          </div>
+        </div>
+        <div class="mind">
+          <div class="mind-avatar" style="background:rgba(157,108,240,.15);color:var(--pu)">PL</div>
+          <div>
+            <div class="mind-name">Peter Lynch</div>
+            <div class="mind-role">GARP · PEG ratio · Growth stories</div>
+            <div class="mind-rule">Growth at a reasonable price. Tier 2 specialist. Vetoes stocks with no earnings path
+              or unjustified multiples.</div>
+          </div>
+        </div>
+        <div class="mind">
+          <div class="mind-avatar" style="background:rgba(0,196,204,.15);color:var(--cy)">GS</div>
+          <div>
+            <div class="mind-name">George Soros</div>
+            <div class="mind-role">Reflexivity · Macro · Asymmetric bets</div>
+            <div class="mind-rule">Self-reinforcing narratives. Loves short squeezes and FDA reflexivity loops. Vetoes
+              stories already fully priced in.</div>
+          </div>
+        </div>
+        <div class="mind"
+          style="background:var(--s2);border:1px dashed var(--b2);justify-content:center;text-align:center;flex-direction:column;align-items:center;gap:6px">
+          <div style="font-family:var(--mn);font-size:28px;color:var(--mu)">68%</div>
+          <div style="font-size:13px;font-weight:600;color:var(--tx)">Minimum consensus</div>
+          <div style="font-size:12px;color:var(--mu2)">All five vote. Weighted average must hit 68% or the trade is
+            blocked. One hard veto = no trade regardless of score.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RISK MANAGEMENT -->
+    <div class="section">
+      <div class="sec-label">Risk management</div>
+      <h2 class="sec-title">Built-in capital protection</h2>
+      <p class="sec-sub">Every open position is monitored continuously, even when the market is closed.</p>
+      <div class="risk-grid">
+        <div class="risk-card">
+          <div class="risk-label">Stop loss per tier</div>
+          <div class="risk-val" style="color:var(--rd)">4–8%</div>
+          <div class="risk-desc">T1: -8% · T2: -6% · T3: -4%. Hard exit when triggered. No holding and hoping.</div>
+        </div>
+        <div class="risk-card">
+          <div class="risk-label">Take profit</div>
+          <div class="risk-val" style="color:var(--gn)">12–35%</div>
+          <div class="risk-desc">Sells half the position at target to lock gains. Lets the remainder run with trailing
+            stop.</div>
+        </div>
+        <div class="risk-card">
+          <div class="risk-label">Trailing stop</div>
+          <div class="risk-val" style="color:var(--am)">6–12%</div>
+          <div class="risk-desc">Once position is profitable, stop follows the price up. Can never give back more than
+            the trail %.</div>
+        </div>
+        <div class="risk-card">
+          <div class="risk-label">Max position size</div>
+          <div class="risk-val" style="color:var(--bl)">10%</div>
+          <div class="risk-desc">Never more than 10% of total portfolio value in any single position. Scales with
+            account balance.</div>
+        </div>
+        <div class="risk-card">
+          <div class="risk-label">Max open positions</div>
+          <div class="risk-val" style="color:var(--pu)">8 max</div>
+          <div class="risk-desc">Hard cap at 8 simultaneous positions across all three tiers. Prevents
+            over-concentration.</div>
+        </div>
+        <div class="risk-card">
+          <div class="risk-label">Cash reserve</div>
+          <div class="risk-val" style="color:var(--mu2)">5%</div>
+          <div class="risk-desc">Always keeps 5% of portfolio as cash buffer. Never deploys 100% — always has dry
+            powder.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SMART SCHEDULE -->
+    <div class="section">
+      <div class="sec-label">Smart scheduler</div>
+      <h2 class="sec-title">Only runs when the market is open</h2>
+      <p class="sec-sub">
+        No wasted API calls at 3 AM on a Sunday. The scheduler knows US market hours
+        and adapts cycle frequency to volatility — fastest during the most volatile periods.
+      </p>
+      <table class="sched">
+        <thead>
+          <tr>
+            <th>Time (AEST)</th>
+            <th>Session</th>
+            <th>Cycle</th>
+            <th>Claude called?</th>
+            <th>What happens</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sat–Sun all day</td>
+            <td>Weekend</td>
+            <td style="color:var(--mu)">—</td>
+            <td><span class="badge b-mu">No</span></td>
+            <td style="color:var(--mu2)">Full sleep. Zero API calls. Positions monitored only.</td>
+          </tr>
+          <tr>
+            <td>1:00 AM Mon–Fri</td>
+            <td>Pre-market</td>
+            <td>Once</td>
+            <td><span class="badge b-mu">No</span></td>
+            <td style="color:var(--mu2)">Gap scanner runs. No trades yet. Identifies overnight movers.</td>
+          </tr>
+          <tr>
+            <td>1:30 – 3:00 AM</td>
+            <td>Power open</td>
+            <td><span style="color:var(--gn);font-weight:600">Every 5 min</span></td>
+            <td><span class="badge b-gn">Yes</span></td>
+            <td>Most volatile 90 min. Maximum frequency. Catches opening moves.</td>
+          </tr>
+          <tr>
+            <td>3:00 – 5:30 AM</td>
+            <td>Mid-session</td>
+            <td>Every 15 min</td>
+            <td><span class="badge b-gn">Yes</span></td>
+            <td>Steady trading. Manages open positions. Looks for new setups.</td>
+          </tr>
+          <tr>
+            <td>5:30 – 6:00 AM</td>
+            <td>Power close</td>
+            <td><span style="color:var(--am);font-weight:600">Every 5 min</span></td>
+            <td><span class="badge b-gn">Yes</span></td>
+            <td>Power hour. End-of-day moves. Trailing stops enforced.</td>
+          </tr>
+          <tr>
+            <td>6:00 AM+</td>
+            <td>After hours</td>
+            <td style="color:var(--mu)">—</td>
+            <td><span class="badge b-mu">No</span></td>
+            <td style="color:var(--mu2)">Market closed. Agent sleeps. Monitoring continues.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div
+        style="margin-top:14px;padding:12px 16px;background:var(--s2);border-radius:8px;font-size:13px;color:var(--mu2)">
+        Cost saving vs 24/7 fixed loop: ~70% reduction in Claude API costs.
+        Estimated daily cost: $2–4 AUD during market hours only.
+      </div>
+    </div>
+
+    <!-- INTEGRATIONS -->
+    <div class="section">
+      <div class="sec-label">Integrations</div>
+      <h2 class="sec-title">Five external services working together</h2>
+      <div class="int-grid">
+        <div class="int-card">
+          <div class="int-name" style="color:var(--gn)">Dhan</div>
+          <div class="int-role">Trade execution</div>
+          <div class="int-tag" style="background:rgba(29,185,84,.12);color:var(--gn)">Free API Access</div>
+          <div style="font-size:11px;color:var(--mu2);margin-top:8px">Indian broker API. Places real buy/sell orders.
+            Requires a Dhan trading account.</div>
+        </div>
+        <div class="int-card">
+          <div class="int-name" style="color:var(--pu)">Anthropic</div>
+          <div class="int-role">AI brain (Claude)</div>
+          <div class="int-tag" style="background:rgba(157,108,240,.12);color:var(--pu)">Pay per use</div>
+          <div style="font-size:11px;color:var(--mu2);margin-top:8px">Claude claude-sonnet-4-20250514 model. Council of
+            Five voting. ~$2–4 AUD/day during market hours.</div>
+        </div>
+        <div class="int-card">
+          <div class="int-name" style="color:var(--am)">Finviz</div>
+          <div class="int-role">Stock scanner</div>
+          <div class="int-tag" style="background:rgba(240,165,0,.12);color:var(--am)">Free</div>
+          <div style="font-size:11px;color:var(--mu2);margin-top:8px">Live penny stock scanner. Filters by relative
+            volume, price range, exchange. Refreshed every cycle.</div>
+        </div>
+        <div class="int-card">
+          <div class="int-name" style="color:var(--bl)">Yahoo Finance</div>
+          <div class="int-role">Market data</div>
+          <div class="int-tag" style="background:rgba(61,142,240,.12);color:var(--bl)">Free</div>
+          <div style="font-size:11px;color:var(--mu2);margin-top:8px">6 months of daily price history. RSI, MACD,
+            Bollinger Bands, ATR, volume. Used for all alpha scoring.</div>
+        </div>
+        <div class="int-card">
+          <div class="int-name" style="color:var(--rd)">ntfy.sh</div>
+          <div class="int-role">Phone alerts</div>
+          <div class="int-tag" style="background:rgba(232,65,90,.12);color:var(--rd)">Free</div>
+          <div style="font-size:11px;color:var(--mu2);margin-top:8px">Push notifications to iPhone/Android. Instant
+            crash alerts, restart confirmations, watchdog heartbeat.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPECTED OUTCOMES -->
+    <div class="section">
+      <div class="sec-label">Expected outcomes</div>
+      <h2 class="sec-title">The compounding path</h2>
+      <p class="sec-sub">
+        Starting capital: $1,000 AUD. Target: $1,000,000 AUD.
+        The agent recalculates this projection live based on your actual growth rate.
+        The table below shows illustrative scenarios at different annual return rates.
+      </p>
+      <div class="cards-2" style="margin-bottom:24px">
+        <div class="card">
+          <div class="card-title">What drives returns</div>
+          <div class="card-body">
+            Penny stock short squeezes (100–500% moves) · Small cap momentum (20–50%) ·
+            Blue chip compounding (10–15%) · Regime-based capital protection during downturns ·
+            Half-sell at take-profit locks gains while letting remainder run
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">What limits returns</div>
+          <div class="card-body">
+            Market conditions beyond model control · Black swan events (wars, Fed shocks) ·
+            Penny stock pump-and-dump schemes (filtered by veto system) ·
+            Dhan paper account enables fake money trading — switch to live with real capital
+          </div>
+        </div>
+      </div>
+      <table class="compound-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>20% annual return</th>
+            <th>40% annual return</th>
+            <th>60% annual return</th>
+            <th>100% annual return</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Start</td>
+            <td>$1,000</td>
+            <td>$1,000</td>
+            <td>$1,000</td>
+            <td>$1,000</td>
+          </tr>
+          <tr>
+            <td>Year 1</td>
+            <td>$1,200</td>
+            <td>$1,400</td>
+            <td>$1,600</td>
+            <td>$2,000</td>
+          </tr>
+          <tr>
+            <td>Year 2</td>
+            <td>$1,440</td>
+            <td>$1,960</td>
+            <td>$2,560</td>
+            <td>$4,000</td>
+          </tr>
+          <tr>
+            <td>Year 3</td>
+            <td>$1,728</td>
+            <td>$2,744</td>
+            <td>$4,096</td>
+            <td>$8,000</td>
+          </tr>
+          <tr>
+            <td>Year 5</td>
+            <td>$2,488</td>
+            <td>$5,378</td>
+            <td>$10,486</td>
+            <td>$32,000</td>
+          </tr>
+          <tr>
+            <td>Year 7</td>
+            <td>$3,583</td>
+            <td>$10,541</td>
+            <td>$26,844</td>
+            <td>$128,000</td>
+          </tr>
+          <tr>
+            <td>Year 10</td>
+            <td>$6,192</td>
+            <td>$28,925</td>
+            <td>$109,951</td>
+            <td>$1,024,000</td>
+          </tr>
+          <tr>
+            <td>Year 15</td>
+            <td class="hl">$15,407</td>
+            <td class="hl">$155,568</td>
+            <td class="hl">$1,152,921</td>
+            <td class="hl">$32,768,000</td>
+          </tr>
+          <tr>
+            <td>Year 20</td>
+            <td>$38,338</td>
+            <td>$836,683</td>
+            <td class="hl">$12,089,258</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px;font-size:12px;color:var(--mu2)">
+        All figures in AUD. No withdrawals assumed — every dollar of profit reinvested.
+        Past performance of any strategy does not guarantee future results.
+        This is not financial advice.
+      </div>
+    </div>
+
+    <!-- FILE MANIFEST -->
+    <div class="section">
+      <div class="sec-label">File manifest</div>
+      <h2 class="sec-title">Every file and what it does</h2>
+      <p class="sec-sub">
+        All files live in <code
+          style="background:var(--s2);padding:2px 8px;border-radius:4px;font-family:var(--mn);font-size:13px">c:\trading_agent\</code>
+        Copy this entire folder to give the system to someone else.
+      </p>
+      <table class="ftable">
+        <thead>
+          <tr>
+            <th style="width:260px">File</th>
+            <th style="width:80px">Type</th>
+            <th>What it does</th>
+            <th style="width:100px">Required</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="fname">trader_v4.py</span><span class="ftype ft-core">Core</span></td>
+            <td style="color:var(--mu2)">Python</td>
+            <td>The main trading agent. Contains the scanner, alpha engine, regime engine, Council of Five, Dhan
+              executor, smart scheduler, and performance tracker. This is the brain.</td>
+            <td><span class="badge b-gn">Essential</span></td>
+          </tr>
+          <tr>
+            <td><span class="fname">watchdog_ntfy.py</span><span class="ftype ft-core">Core</span></td>
+            <td style="color:var(--mu2)">Python</td>
+            <td>Monitors trader_v4.py every 60 seconds. If it crashes, sends phone notification via ntfy.sh and restarts
+              it automatically. Max 10 restarts per day.</td>
+            <td><span class="badge b-gn">Essential</span></td>
+          </tr>
+          <tr>
+            <td><span class="fname">install_service_nssm.py</span><span class="ftype ft-svc">Service</span></td>
+            <td style="color:var(--mu2)">Python</td>
+            <td>Installs both scripts as Windows Services using NSSM. Run once as Administrator. Services auto-start at
+              boot without user login.</td>
+            <td><span class="badge b-gn">Essential</span></td>
+          </tr>
+          <tr>
+            <td><span class="fname">nssm.exe</span><span class="ftype ft-svc">Service</span></td>
+            <td style="color:var(--mu2)">Binary</td>
+            <td>Non-Sucking Service Manager. Enables Python scripts to run as proper Windows Services. Download from
+              nssm.cc/download (win64 folder).</td>
+            <td><span class="badge b-gn">Essential</span></td>
+          </tr>
+          <tr>
+            <td><span class="fname">dashboard_v5.html</span><span class="ftype ft-dash">Dashboard</span></td>
+            <td style="color:var(--mu2)">HTML</td>
+            <td>Live trading dashboard. Password protected. Shows portfolio P&L, tier breakdown, regime indicator, win
+              rate, drawdown, go-live checker, agent activity, milestones. Open in any browser.</td>
+            <td><span class="badge b-gn">Essential</span></td>
+          </tr>
+          <tr>
+            <td><span class="fname">requirements.txt</span><span class="ftype ft-cfg">Config</span></td>
+            <td style="color:var(--mu2)">Text</td>
+            <td>Python package dependencies. Run <code
+                style="background:var(--s2);padding:1px 6px;border-radius:3px;font-family:var(--mn);font-size:11px">pip install -r requirements.txt</code>
+              once to install all required libraries.</td>
+            <td><span class="badge b-gn">Essential</span></td>
+          </tr>
+          <tr>
+            <td><span class="fname">run_agent.bat</span><span class="ftype ft-svc">Service</span></td>
+            <td style="color:var(--mu2)">Batch</td>
+            <td>Auto-generated by the installer. Sets all API keys as environment variables then runs trader_v4.py. Used
+              by NSSM to start the agent service. Contains your API keys — keep private.</td>
+            <td style="color:var(--mu2)">Auto-created</td>
+          </tr>
+          <tr>
+            <td><span class="fname">run_watchdog.bat</span><span class="ftype ft-svc">Service</span></td>
+            <td style="color:var(--mu2)">Batch</td>
+            <td>Auto-generated by the installer. Sets all API keys then runs watchdog_ntfy.py. Used by NSSM to start the
+              watchdog service. Contains your API keys — keep private.</td>
+            <td style="color:var(--mu2)">Auto-created</td>
+          </tr>
+          <tr>
+            <td><span class="fname">dhaneybot.log</span><span class="ftype ft-log">Log</span></td>
+            <td style="color:var(--mu2)">Log</td>
+            <td>Full agent execution log. Every cycle, every signal, every trade, every error. Appends continuously.
+              View live with: <code
+                style="background:var(--s2);padding:1px 6px;border-radius:3px;font-family:var(--mn);font-size:11px">powershell Get-Content dhaneybot.log -Wait -Tail 20</code>
+            </td>
+            <td style="color:var(--mu2)">Auto-created</td>
+          </tr>
+          <tr>
+            <td><span class="fname">watchdog.log</span><span class="ftype ft-log">Log</span></td>
+            <td style="color:var(--mu2)">Log</td>
+            <td>Watchdog activity log. Records every health check, every notification sent, every agent restart.
+              Confirms the watchdog is running even when agent is sleeping.</td>
+            <td style="color:var(--mu2)">Auto-created</td>
+          </tr>
+          <tr>
+            <td><span class="fname">performance_v4.json</span><span class="ftype ft-log">Log</span></td>
+            <td style="color:var(--mu2)">JSON</td>
+            <td>Structured cycle history. Records portfolio value, regime state, tier allocations, and signal count
+              after every cycle. Read by the dashboard to show cycle history and agent activity.</td>
+            <td style="color:var(--mu2)">Auto-created</td>
+          </tr>
+          <tr>
+            <td><span class="fname">tier_map.json</span><span class="ftype ft-log">Log</span></td>
+            <td style="color:var(--mu2)">JSON</td>
+            <td>Maps each open position to its tier (1, 2, or 3). Persists across restarts so the agent remembers which
+              tier each stock belongs to for risk management purposes.</td>
+            <td style="color:var(--mu2)">Auto-created</td>
+          </tr>
+          <tr>
+            <td><span class="fname">svc_agent.py</span><span class="ftype ft-svc">Service</span></td>
+            <td style="color:var(--mu2)">Python</td>
+            <td>Lightweight wrapper script created by installer. Sets environment and runs the agent. Used internally by
+              NSSM — you do not run this directly.</td>
+            <td style="color:var(--mu2)">Auto-created</td>
+          </tr>
+          <tr>
+            <td><span class="fname">svc_watchdog.py</span><span class="ftype ft-svc">Service</span></td>
+            <td style="color:var(--mu2)">Python</td>
+            <td>Lightweight wrapper for watchdog. Same as above. Created by installer, used by NSSM internally.</td>
+            <td style="color:var(--mu2)">Auto-created</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- WHAT TO COPY -->
+    <div class="section">
+      <div class="sec-label">Handover</div>
+      <h2 class="sec-title">What to copy to set this up on a new PC</h2>
+      <div class="cards-2">
+        <div class="card card-accent ca-gn">
+          <div class="card-title">Files to copy (7 files)</div>
+          <div class="card-body" style="font-family:var(--mn);font-size:12px;line-height:2.2">
+            trader_v4.py<br>
+            watchdog_ntfy.py<br>
+            install_service_nssm.py<br>
+            nssm.exe<br>
+            dashboard_v5.html<br>
+            requirements.txt<br>
+            SYSTEM_OVERVIEW.html (this file)
+          </div>
+        </div>
+        <div class="card card-accent ca-bl">
+          <div class="card-title">What the new owner needs to provide</div>
+          <div class="card-body" style="line-height:2">
+            ① Dhan account (dhan.co)<br>
+            ② Dhan API client ID + access token<br>
+            ③ Anthropic API key (console.anthropic.com)<br>
+            ④ ntfy topic name (free at ntfy.sh)<br>
+            ⑤ Python 3.10+ installed<br>
+            ⑥ Run: pip install -r requirements.txt<br>
+            ⑦ Fill keys into install_service_nssm.py<br>
+            ⑧ Run as Admin: python install_service_nssm.py install
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding:16px 20px;background:var(--s2);border-radius:10px;border:1px solid var(--b1)">
+        <div
+          style="font-size:12px;font-weight:600;color:var(--am);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em">
+          Important — do not copy</div>
+        <div style="font-size:13px;color:var(--mu2)">
+          Do NOT copy <strong style="color:var(--tx)">run_agent.bat</strong> or <strong
+            style="color:var(--tx)">run_watchdog.bat</strong> to anyone —
+          these contain your actual API keys. The new owner generates their own from install_service_nssm.py.
+          Similarly do not share <strong style="color:var(--tx)">dhaneybot.log</strong> as it contains your trading
+          history.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /wrap -->
+
+  <div class="footer">
+    <div>
+      <div class="footer-logo">DHANEYBOT v4</div>
+      <div class="footer-note" style="margin-top:4px">Three-tier regime-aware autonomous trading agent</div>
+    </div>
+    <div style="text-align:right">
+      <div class="footer-note">Built for: Jit Reddy · Ringwood, Victoria, Australia</div>
+      <div class="footer-note" style="margin-top:2px">Not financial advice · Paper trade before going live</div>
+    </div>
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+# API keys and credentials — NEVER commit these
+run_agent.bat
+run_watchdog.bat
+svc_agent.py
+svc_watchdog.py
+.env
+.email_cred
+*.key
+
+# Log files
+*.log
+watchdog.log
+
+# Bot state data (auto-generated)
+paper_signals.json
+performance_v4.json
+portfolio_state_v4.json
+risk_state.json
+learning_state.json
+pending_manual_buys.json
+
+# Database files (runtime data — never commit)
+trade_log.sqlite3
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# NSSM binary (download separately from nssm.cc)
+nssm.exe
+
+# Backups created by fix scripts
+*_backup.py
+*_original_backup.py
+*_before_scheduler.py
+# env 
+.env

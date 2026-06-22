@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>DhaneyBot Dashboard — v6</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-main: #07090e;
+  --bg-panel: #0f121a;
+  --bg-sub: #161b26;
+  --border-light: rgba(255, 255, 255, 0.06);
+  --border-active: rgba(255, 255, 255, 0.12);
+  --text-main: #e2e8f0;
+  --text-muted: #64748b;
+  --text-muted-light: #94a3b8;
+  
+  --profit-green: #10b981;
+  --profit-green-bg: rgba(16, 185, 129, 0.08);
+  --profit-green-border: rgba(16, 185, 129, 0.2);
+  
+  --loss-red: #ef4444;
+  --loss-red-bg: rgba(239, 68, 68, 0.08);
+  --loss-red-border: rgba(239, 68, 68, 0.2);
+  
+  --accent-blue: #3b82f6;
+  --accent-blue-bg: rgba(59, 130, 246, 0.08);
+  --accent-blue-border: rgba(59, 130, 246, 0.2);
+
+  --accent-purple: #8b5cf6;
+  --accent-purple-bg: rgba(139, 92, 246, 0.08);
+  
+  --accent-amber: #f59e0b;
+  --accent-amber-bg: rgba(245, 158, 11, 0.08);
+  
+  --font-mono: 'Space Mono', monospace;
+  --font-sans: 'Outfit', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* LOGIN SCREEN */
+#ls {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+.lb {
+  width: 380px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+.ll {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--profit-green);
+  letter-spacing: .06em;
+  margin-bottom: 6px;
+}
+.ls2 {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+.li {
+  width: 100%;
+  background: var(--bg-sub);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--text-main);
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+  margin-bottom: 16px;
+  font-family: var(--font-sans);
+}
+.li:focus {
+  border-color: var(--profit-green);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.15);
+}
+.lbtn {
+  width: 100%;
+  padding: 12px;
+  background: var(--profit-green);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: opacity 0.2s;
+}
+.lbtn:hover {
+  opacity: 0.9;
+}
+.lerr {
+  font-size: 12px;
+  color: var(--loss-red);
+  margin-top: 14px;
+  min-height: 18px;
+}
+
+/* APP CONTAINER */
+#app {
+  display: none;
+}
+
+/* HEADER */
+.hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-panel);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--profit-green);
+  letter-spacing: .06em;
+}
+.v-tag {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--profit-green-bg);
+  color: var(--profit-green);
+  border: 1px solid var(--profit-green-border);
+}
+.st {
+  font-size: 12px;
+  color: var(--text-muted-light);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--profit-green);
+  box-shadow: 0 0 8px var(--profit-green);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.9); }
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ibtn {
+  background: var(--bg-sub);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 6px 14px;
+  color: var(--text-muted-light);
+  cursor: pointer;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  transition: all 0.2s;
+}
+.ibtn:hover {
+  border-color: var(--profit-green);
+  color: var(--profit-green);
+}
+#htime {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* MAIN CONTENT */
+.main {
+  padding: 24px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* PANEL BASIC */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.panel-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted-light);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ROW 1: METRICS GRID */
+.row-1-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.m-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.m-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+.m-card.blue::before { background: var(--accent-blue); }
+.m-card.green::before { background: var(--profit-green); }
+.m-card.red::before { background: var(--loss-red); }
+.m-card.purple::before { background: var(--accent-purple); }
+.m-card.amber::before { background: var(--accent-amber); }
+
+.m-lbl {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 6px;
+}
+.m-val {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.m-sub {
+  font-size: 11px;
+  color: var(--text-muted-light);
+  margin-top: 6px;
+}
+.sep-profit-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--profit-green-bg);
+  color: var(--profit-green);
+  border: 1px solid var(--profit-green-border);
+  margin-top: 4px;
+}
+
+/* ROW 2: STOCKS BOUGHT DISPLAY */
+.row-2-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--accent-blue-bg);
+  border: 1px solid var(--accent-blue-border);
+}
+.row-2-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pos-count-badge {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  background: var(--accent-blue);
+  color: #fff;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pos-count-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.pos-count-sub {
+  font-size: 12px;
+  color: var(--text-muted-light);
+}
+
+/* TABLES (ROW 3 AND ROW 5) */
+.tbl-wrapper {
+  overflow-x: auto;
+  width: 100%;
+}
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.tbl th {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-light);
+  font-weight: 600;
+}
+.tbl td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 13px;
+}
+.tbl tr:last-child td {
+  border-bottom: none;
+}
+.tbl tr:hover td {
+  background: rgba(255,255,255,0.01);
+}
+
+.tkr-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.tkr-t1 { background: var(--accent-purple-bg); color: var(--accent-purple); border: 1px solid rgba(139,92,246,0.2); }
+.tkr-t2 { background: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid rgba(59,130,246,0.2); }
+.tkr-t3 { background: var(--profit-green-bg); color: var(--profit-green); border: 1px solid rgba(16,185,129,0.2); }
+
+.num-val {
+  font-family: var(--font-mono);
+}
+
+.pill-action {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.pill-buy { background: var(--profit-green-bg); color: var(--profit-green); border: 1px solid var(--profit-green-border); }
+.pill-sell { background: var(--loss-red-bg); color: var(--loss-red); border: 1px solid var(--loss-red-border); }
+.pill-wait { background: var(--accent-amber-bg); color: var(--accent-amber); }
+.pill-hold { background: var(--bg-sub); color: var(--text-muted-light); }
+
+.val-green { color: var(--profit-green); }
+.val-red { color: var(--loss-red); }
+
+/* ROW 4: REALIZED METRICS & WIN RATE */
+.row-4-container {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.winrate-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+.wr-circle {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 16px;
+}
+.wr-center-txt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.wr-pct {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+}
+.wr-lbl {
+  font-size: 9px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.realized-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.rel-card {
+  background: var(--bg-sub);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+.rel-val {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* DIAGNOSTICS & COLLAPSIBLE PANEL */
+.diag-panel {
+  margin-top: 30px;
+  border-color: var(--border-light);
+}
+.diag-summary {
+  cursor: pointer;
+  padding: 4px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted-light);
+  outline: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.diag-summary::-webkit-details-marker {
+  display: none;
+}
+.diag-summary::after {
+  content: '▼';
+  font-size: 9px;
+  color: var(--text-muted);
+}
+details[open] .diag-summary::after {
+  content: '▲';
+}
+.diag-content {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-light);
+}
+
+/* REGIME BANNER */
+.regime-banner {
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.rb-bull { background: rgba(16,185,129,0.06); border-color: rgba(16,185,129,0.2); }
+.rb-neutral { background: rgba(59,130,246,0.06); border-color: rgba(59,130,246,0.2); }
+.rb-bear { background: rgba(245,158,11,0.06); border-color: rgba(245,158,11,0.2); }
+.rb-crash { background: rgba(239,68,68,0.06); border-color: rgba(239,68,68,0.2); }
+
+.regime-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 6px;
+  letter-spacing: .06em;
+}
+.rp-bull { background: var(--profit-green-bg); color: var(--profit-green); border: 1px solid var(--profit-green-border); }
+.rp-neutral { background: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid var(--accent-blue-border); }
+.rp-bear { background: var(--accent-amber-bg); color: var(--accent-amber); }
+.rp-crash { background: var(--loss-red-bg); color: var(--loss-red); border: 1px solid var(--loss-red-border); }
+
+.alloc-bars {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 280px;
+}
+.alloc-bar-wrap {
+  flex: 1;
+}
+.alloc-label {
+  font-size: 10px;
+  color: var(--text-muted-light);
+  margin-bottom: 3px;
+  display: flex;
+  justify-content: space-between;
+}
+.alloc-track {
+  height: 6px;
+  background: var(--bg-sub);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.alloc-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s ease;
+}
+
+/* HEALTH & LOG PANEL */
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.health-card {
+  background: var(--bg-sub);
+  border-radius: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-light);
+}
+.health-title {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 5px;
+}
+.health-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.doing-box {
+  background: var(--bg-sub);
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid var(--border-light);
+  margin-bottom: 20px;
+}
+.doing-title {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 8px;
+}
+.doing-text {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cycle-log-box {
+  background: var(--bg-sub);
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid var(--border-light);
+}
+.cycle-log-title {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 12px;
+}
+
+/* ═══ CHAT / PROMPT SECTION ═══ */
+.chat-section {
+  margin-bottom: 20px;
+}
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.chat-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chat-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+.chat-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted-light);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.chat-status {
+  font-size: 10px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.chat-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--profit-green);
+  box-shadow: 0 0 6px var(--profit-green);
+}
+.chat-body {
+  background: var(--bg-main);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.chat-messages {
+  height: 380px;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-behavior: smooth;
+}
+.chat-messages::-webkit-scrollbar {
+  width: 5px;
+}
+.chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.08);
+  border-radius: 3px;
+}
+.chat-msg {
+  display: flex;
+  gap: 10px;
+  max-width: 85%;
+  animation: chatFadeIn 0.3s ease-out;
+}
+@keyframes chatFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.chat-msg.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+.chat-msg.bot {
+  align-self: flex-start;
+}
+.chat-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.chat-msg.user .chat-avatar {
+  background: var(--accent-blue-bg);
+  border: 1px solid var(--accent-blue-border);
+}
+.chat-msg.bot .chat-avatar {
+  background: var(--profit-green-bg);
+  border: 1px solid var(--profit-green-border);
+}
+.chat-bubble {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+.chat-msg.user .chat-bubble {
+  background: var(--accent-blue-bg);
+  border: 1px solid var(--accent-blue-border);
+  color: var(--text-main);
+  border-top-right-radius: 4px;
+}
+.chat-msg.bot .chat-bubble {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+  border-top-left-radius: 4px;
+}
+.chat-bubble strong {
+  color: var(--profit-green);
+  font-weight: 700;
+}
+.chat-bubble .val-green { color: var(--profit-green); }
+.chat-bubble .val-red { color: var(--loss-red); }
+.chat-time {
+  font-size: 9px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  text-align: right;
+}
+.chat-msg.bot .chat-time {
+  text-align: left;
+}
+
+/* Typing Indicator */
+.typing-indicator {
+  display: none;
+  align-self: flex-start;
+  padding: 0 20px 14px;
+}
+.typing-indicator.show {
+  display: flex;
+}
+.typing-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  padding: 10px 16px;
+  border-radius: 12px;
+  border-top-left-radius: 4px;
+}
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  animation: typingBounce 1.4s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingBounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Chat Input Area */
+.chat-input-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-panel);
+}
+.chat-input {
+  flex: 1;
+  background: var(--bg-sub);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--text-main);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.chat-input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 2px rgba(59,130,246,0.12);
+}
+.chat-input::placeholder {
+  color: var(--text-muted);
+}
+.chat-send-btn {
+  background: var(--accent-blue);
+  border: none;
+  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.chat-send-btn:hover {
+  opacity: 0.85;
+  transform: scale(1.05);
+}
+.chat-send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+.chat-send-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: #fff;
+}
+
+/* Quick Action Buttons */
+.chat-quick-actions {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-panel);
+  flex-wrap: wrap;
+}
+.chat-quick-btn {
+  background: var(--bg-sub);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 5px 14px;
+  color: var(--text-muted-light);
+  font-size: 11px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.chat-quick-btn:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  background: var(--accent-blue-bg);
+}
+.cycle-logs {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 2;
+  color: var(--text-muted-light);
+}
+
+.empty {
+  text-align: center;
+  padding: 32px;
+  color: var(--text-muted-light);
+  font-size: 13px;
+}
+
+.scrollbox {
+  max-height: 380px;
+  overflow-y: auto;
+}
+.scrollbox::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbox::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 4px;
+}
+
+@media(max-width: 1200px) {
+  .row-1-grid { grid-template-columns: repeat(3, 1fr); }
+  .row-4-container { grid-template-columns: 1fr; }
+  .health-grid { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width: 768px) {
+  .row-1-grid { grid-template-columns: 1fr 1fr; }
+  .health-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="ls">
+  <div class="lb">
+    <div class="ll">DHANEYBOT</div>
+    <div class="ls2">DhaneyBot AI Trading Agent v6</div>
+    <input class="li" type="password" id="pw" placeholder="Enter dashboard password" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="lbtn" onclick="doLogin()">Unlock Dashboard</button>
+    <div class="lerr" id="lerr"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="hdr">
+    <div class="logo-area">
+      <div class="logo">DHANEYBOT <span class="v-tag">V6</span></div>
+      <div class="st"><span class="dot"></span><span id="stx">DhaneyBot - Initializing connection...</span></div>
+    </div>
+    <div class="header-actions">
+      <span id="htime"></span>
+      <button class="ibtn" onclick="loadAll()">Refresh</button>
+      <button class="ibtn" onclick="logout()">Lock</button>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- ROW 1: METRICS -->
+    <div class="row-1-grid">
+      <div class="m-card blue">
+        <div class="m-lbl">Wallet Balance</div>
+        <div class="m-val" id="m-bal">Rs 0.00</div>
+        <div class="m-sub" id="m-bal-sub">Rs 0.00 cash + Rs 0.00 stocks</div>
+        <div id="m-bal-sep" style="display:none;"><span class="sep-profit-badge" id="m-sep-profit">Separated Profit: Rs 0.00</span></div>
+      </div>
+      <div class="m-card green">
+        <div class="m-lbl">Profit Made Currently</div>
+        <div class="m-val val-green" id="m-prof-curr">Rs 0.00</div>
+        <div class="m-sub">unrealized profit on winning open positions</div>
+      </div>
+      <div class="m-card red">
+        <div class="m-lbl">Loss Made Currently</div>
+        <div class="m-val val-red" id="m-loss-curr">Rs 0.00</div>
+        <div class="m-sub">unrealized loss on losing open positions</div>
+      </div>
+      <div class="m-card amber">
+        <div class="m-lbl">Cash Remaining in Wallet</div>
+        <div class="m-val" id="m-cash-rem">Rs 0.00</div>
+        <div class="m-sub">free cash available for deployment</div>
+      </div>
+      <div class="m-card purple">
+        <div class="m-lbl">Cash Invested in Stocks</div>
+        <div class="m-val" id="m-cash-inv">Rs 0.00</div>
+        <div class="m-sub">current market value of open holdings</div>
+      </div>
+    </div>
+
+    <!-- ROW 2: NO. OF STOCKS BOUGHT -->
+    <div class="row-2-panel panel">
+      <div class="row-2-left">
+        <div class="pos-count-badge" id="m-pos-count">0</div>
+        <div>
+          <div class="pos-count-title">Stocks Currently Bought</div>
+          <div class="pos-count-sub">Open positions currently held in your Dhan trading account</div>
+        </div>
+      </div>
+      <div style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted-light);" id="m-max-pos">
+        Limit: 12 open positions
+      </div>
+    </div>
+
+    <!-- ROW 3: LIST OF STOCKS -->
+    <div class="panel">
+      <div class="panel-title">List of Stocks in Wallet</div>
+      <div class="tbl-wrapper" id="pos-body">
+        <div class="empty">No open positions. Active scans run during market hours (9:15 AM - 3:30 PM IST).</div>
+      </div>
+    </div>
+
+    <!-- ROW 4: WIN RATE AND REALIZED STATS -->
+    <div class="row-4-container">
+      <div class="panel winrate-panel">
+        <div class="panel-title" style="margin-bottom:20px; width:100%;">Closed Trades Win Rate</div>
+        <div class="wr-circle">
+          <canvas id="wr-ring" width="120" height="120"></canvas>
+          <div class="wr-center-txt">
+            <div class="wr-pct" id="wr-pct">0%</div>
+            <div class="wr-lbl">Win Rate</div>
+          </div>
+        </div>
+        <div style="font-size:12px; color:var(--text-muted-light); margin-top:8px;" id="wr-summary-text">
+          0 trades completed
+        </div>
+      </div>
+
+      <div class="panel" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div class="panel-title">Realized Historical Statistics</div>
+        <div class="realized-grid">
+          <div class="rel-card">
+            <div class="m-lbl">No. of Wins</div>
+            <div class="rel-val val-green" id="m-wins">0</div>
+            <div class="m-sub">profitable closed trades</div>
+          </div>
+          <div class="rel-card">
+            <div class="m-lbl">No. of Losses</div>
+            <div class="rel-val val-red" id="m-losses">0</div>
+            <div class="m-sub">unprofitable closed trades</div>
+          </div>
+          <div class="rel-card">
+            <div class="m-lbl">Profit Made</div>
+            <div class="rel-val val-green" id="m-profit-real">Rs 0.00</div>
+            <div class="m-sub">total gains from winning exits</div>
+          </div>
+          <div class="rel-card">
+            <div class="m-lbl">Loss Made</div>
+            <div class="rel-val val-red" id="m-loss-real">Rs 0.00</div>
+            <div class="m-sub">total losses from losing exits</div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:20px; font-size:12px; color:var(--text-muted-light); border-top:1px solid var(--border-light); padding-top:16px;">
+          <span>Profit Factor: <strong id="m-prof-factor" style="color:var(--text-main);">0.00</strong></span>
+          <span>Average Win: <strong id="m-avg-win" style="color:var(--profit-green);">Rs 0.00</strong></span>
+          <span>Average Loss: <strong id="m-avg-loss" style="color:var(--loss-red);">Rs 0.00</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 5: ORDER HISTORY -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>Order History</span>
+        <span class="v-tag" id="ord-count-badge">0 Trades</span>
+      </div>
+      <div class="tbl-wrapper scrollbox" id="ord-body">
+        <div class="empty">No trades recorded yet.</div>
+      </div>
+    </div>
+
+    <!-- ROW 6: CHAT / PROMPT SECTION -->
+    <div class="panel chat-section">
+      <div class="chat-header">
+        <div class="chat-header-left">
+          <span class="chat-icon">💬</span>
+          <span class="chat-title">Bot Prompt</span>
+          <span class="v-tag" style="background:var(--accent-purple-bg); color:var(--accent-purple); border-color:rgba(139,92,246,0.2);">Gemini Powered</span>
+        </div>
+        <div class="chat-status" id="chat-conn-status">
+          <span class="chat-status-dot"></span>
+          <span>Connected</span>
+        </div>
+      </div>
+
+      <div class="chat-body">
+        <div class="chat-messages" id="chat-messages">
+          <!-- Welcome message -->
+          <div class="chat-msg bot">
+            <div class="chat-avatar">🤖</div>
+            <div>
+              <div class="chat-bubble">👋 Hey! I'm your DhaneyBot trading assistant.
+
+You can ask me things like:
+• "Buy RELIANCE" or "Sell TCS"
+• "What's my portfolio status?"
+• "Why did you buy that stock?"
+• "Should I sell at this loss?"
+
+I'll analyze your portfolio data and help you make decisions. What would you like to do?</div>
+              <div class="chat-time" id="chat-welcome-time"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Typing indicator -->
+        <div class="typing-indicator" id="chat-typing">
+          <div class="typing-dots">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- Quick action buttons -->
+        <div class="chat-quick-actions">
+          <button class="chat-quick-btn" onclick="sendQuickAction('Portfolio status')">📊 Portfolio Status</button>
+          <button class="chat-quick-btn" onclick="sendQuickAction('What stocks should I look at today?')">🔍 Stock Ideas</button>
+          <button class="chat-quick-btn" onclick="sendQuickAction('Show my open positions and their performance')">📋 Holdings</button>
+          <button class="chat-quick-btn" onclick="sendQuickAction('Analyze my losses and suggest what to do')">⚠️ Loss Analysis</button>
+          <button class="chat-quick-btn" onclick="sendQuickAction('What is the current market regime and what does it mean?')">🌐 Market Regime</button>
+        </div>
+
+        <!-- Input area -->
+        <div class="chat-input-area">
+          <input type="text" class="chat-input" id="chat-input" placeholder="Ask me anything or give a trade command..." autocomplete="off">
+          <button class="chat-send-btn" id="chat-send-btn" onclick="sendChatMessage()">
+            <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SYSTEM CONTROL & DIAGNOSTICS Collapsible -->
+    <details class="diag-panel panel">
+      <summary class="diag-summary">System Diagnostics & Health Control</summary>
+      <div class="diag-content">
+
+        <!-- REGIME BANNER -->
+        <div class="regime-banner rb-neutral" id="regime-banner">
+          <div>
+            <span class="regime-pill rp-neutral" id="regime-pill">NEUTRAL</span>
+          </div>
+          <div class="st">NIFTY: <span id="rg-spy" style="color:var(--text-main); font-weight:600;">--</span></div>
+          <div class="st">RSI: <span id="rg-rsi" style="color:var(--text-main); font-weight:600;">--</span></div>
+          <div class="st">India VIX: <span id="rg-vix" style="color:var(--text-main); font-weight:600;">--</span></div>
+          <div class="st">Score: <span id="rg-score" style="color:var(--text-main); font-weight:600;">--</span></div>
+          
+          <div class="alloc-bars">
+            <div class="alloc-bar-wrap">
+              <div class="alloc-label"><span style="color:var(--accent-purple);">T1 Smallcap</span><span id="al-t1">--</span></div>
+              <div class="alloc-track"><div class="alloc-fill" id="ab-t1" style="width:35%; background:var(--accent-purple);"></div></div>
+            </div>
+            <div class="alloc-bar-wrap">
+              <div class="alloc-label"><span style="color:var(--accent-blue);">T2 Mid</span><span id="al-t2">--</span></div>
+              <div class="alloc-track"><div class="alloc-fill" id="ab-t2" style="width:40%; background:var(--accent-blue);"></div></div>
+            </div>
+            <div class="alloc-bar-wrap">
+              <div class="alloc-label"><span style="color:var(--profit-green);">T3 Blue</span><span id="al-t3">--</span></div>
+              <div class="alloc-track"><div class="alloc-fill" id="ab-t3" style="width:25%; background:var(--profit-green);"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HEALTH CARDS -->
+        <div class="health-grid">
+          <div class="health-card">
+            <div class="health-title">Dhan Connection</div>
+            <div class="health-val" id="alp-status">Checking...</div>
+          </div>
+          <div class="health-card">
+            <div class="health-title">Market Status</div>
+            <div class="health-val" id="mkt-state">Checking...</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:4px;" id="mkt-next">--</div>
+          </div>
+          <div class="health-card">
+            <div class="health-title">Cycles Run Today</div>
+            <div class="health-val" id="cycles-today">0</div>
+          </div>
+          <div class="health-card">
+            <div class="health-title">Last Trade Action</div>
+            <div class="health-val" id="last-action">--</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:4px;" id="last-action-time">--</div>
+          </div>
+        </div>
+
+        <!-- DOING BOX -->
+        <div class="doing-box">
+          <div class="doing-title">What the bot is doing right now</div>
+          <div class="doing-text" id="agent-doing">Connecting to smart scheduler...</div>
+        </div>
+
+        <!-- RECENT CYCLES -->
+        <div class="cycle-log-box">
+          <div class="cycle-log-title">Recent Cycles Execution Logs</div>
+          <div class="cycle-logs" id="cycle-log">
+            No logs fetched yet.
+          </div>
+        </div>
+
+      </div>
+    </details>
+
+  </div>
+</div>
+
+<script>
+// Dashboard Password Configuration
+var PW = 'dhaney2026';
+
+// Global Data
+var totalUSD = 0, cashUSD = 0, initialBudget = 0;
+var wins = 0, losses = 0, winRate = 0;
+var wrRing = null;
+
+// Chart.js init
+function initCharts() {
+  wrRing = new Chart(document.getElementById('wr-ring').getContext('2d'), {
+    type: 'doughnut',
+    data: {
+      datasets: [{
+        data: [0, 100],
+        backgroundColor: ['rgba(255,255,255,0.05)', 'rgba(255,255,255,0.05)'],
+        borderWidth: 0,
+        hoverOffset: 0
+      }]
+    },
+    options: {
+      responsive: false,
+      cutout: '76%',
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: false }
+      }
+    }
+  });
+}
+
+// Login verification
+function doLogin() {
+  if(document.getElementById('pw').value === PW) {
+    document.getElementById('ls').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    sessionStorage.setItem('ma6_unlocked', '1');
+    boot();
+  } else {
+    document.getElementById('lerr').textContent = 'Incorrect password.';
+    document.getElementById('pw').value = '';
+    document.getElementById('pw').focus();
+  }
+}
+
+function logout() {
+  sessionStorage.removeItem('ma6_unlocked');
+  location.reload();
+}
+
+window.addEventListener('load', function() {
+  if(sessionStorage.getItem('ma6_unlocked') === '1') {
+    document.getElementById('ls').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    boot();
+  } else {
+    setTimeout(function(){ document.getElementById('pw').focus(); }, 100);
+  }
+});
+
+function boot() {
+  initCharts();
+  startClock();
+  loadAll();
+  setInterval(loadAll, 15000); // refresh every 15s
+}
+
+// Clock
+function startClock() {
+  function tick() {
+    var ist = new Date(new Date().toLocaleString('en-US', {timeZone: 'Asia/Kolkata'}));
+    document.getElementById('htime').textContent = 
+      ist.toLocaleDateString('en-US', {weekday:'short', day:'numeric', month:'short'}) + ' ' +
+      ist.toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit', second:'2-digit'}) + ' IST';
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+
+// Main fetch function
+function loadAll() {
+  fetch('../performance_v4.json?t=' + Date.now())
+    .then(r => r.json())
+    .then(data => {
+      if(!Array.isArray(data) || data.length === 0) {
+        document.getElementById('stx').textContent = 'No performance logs generated yet.';
+        return;
+      }
+      
+      var last = data[data.length - 1];
+      totalUSD = parseFloat(last.total_usd || 0);
+      cashUSD = parseFloat(last.cash_usd || 0);
+      initialBudget = parseFloat(last.wallet_cap || totalUSD);
+      
+      // Update Title / Status
+      document.getElementById('stx').textContent = 'Dhan Connected — Cycle #' + (last.cycle || 1);
+      
+      // Update Row 1 Metrics
+      document.getElementById('m-bal').textContent = 'Rs ' + totalUSD.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      document.getElementById('m-bal-sub').textContent = 
+        'Rs ' + cashUSD.toLocaleString('en-IN', {minimumFractionDigits:2}) + ' cash + ' +
+        'Rs ' + (last.invested_usd || 0).toLocaleString('en-IN', {minimumFractionDigits:2}) + ' stocks';
+      
+      // Separated Profit Widget
+      var sepProfit = Math.max(0, totalUSD - initialBudget);
+      if (sepProfit > 0) {
+        document.getElementById('m-bal-sep').style.display = 'block';
+        document.getElementById('m-sep-profit').textContent = 'Separated Profit: Rs ' + sepProfit.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      } else {
+        document.getElementById('m-bal-sep').style.display = 'none';
+      }
+
+      // Calculate unrealized profit and loss currently on open positions
+      var positions = last.positions_detail || [];
+      var unrealProfit = 0;
+      var unrealLoss = 0;
+      positions.forEach(p => {
+        var pnlVal = (parseFloat(p.current_price || 0) - parseFloat(p.buy_price || 0)) * parseInt(p.qty || 0);
+        if (pnlVal > 0) unrealProfit += pnlVal;
+        else if (pnlVal < 0) unrealLoss += Math.abs(pnlVal);
+      });
+      
+      document.getElementById('m-prof-curr').textContent = 'Rs ' + unrealProfit.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      document.getElementById('m-loss-curr').textContent = 'Rs ' + unrealLoss.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      document.getElementById('m-cash-rem').textContent = 'Rs ' + cashUSD.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      document.getElementById('m-cash-inv').textContent = 'Rs ' + (last.invested_usd || 0).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+      // Update Row 2 Count
+      document.getElementById('m-pos-count').textContent = positions.length;
+      
+      // Update Row 3 Table
+      renderOpenPositions(positions);
+
+      // Update Row 4 stats
+      var stats = last.trade_stats || {};
+      wins = parseInt(stats.wins || 0);
+      losses = parseInt(stats.losses || 0);
+      var totalTrades = wins + losses;
+      winRate = totalTrades > 0 ? (wins / totalTrades * 100) : 0;
+      
+      document.getElementById('wr-pct').textContent = Math.round(winRate) + '%';
+      document.getElementById('wr-summary-text').textContent = totalTrades + ' trades completed';
+      
+      // Update Circular Progress
+      if (wrRing) {
+        wrRing.data.datasets[0].data = [winRate, 100 - winRate];
+        wrRing.data.datasets[0].backgroundColor = [
+          winRate >= 50 ? '#10b981' : winRate >= 40 ? '#f59e0b' : '#ef4444',
+          'rgba(255, 255, 255, 0.05)'
+        ];
+        wrRing.update();
+      }
+
+      document.getElementById('m-wins').textContent = wins;
+      document.getElementById('m-losses').textContent = losses;
+
+      // Realized profit and loss amount calculation
+      var closed = stats.closed_trades || [];
+      var realizedProfit = 0;
+      var realizedLoss = 0;
+      closed.forEach(t => {
+        var p = parseFloat(t.pnl || 0);
+        if (p > 0) realizedProfit += p;
+        else realizedLoss += Math.abs(p);
+      });
+      document.getElementById('m-profit-real').textContent = 'Rs ' + realizedProfit.toLocaleString('en-IN', {minimumFractionDigits: 2});
+      document.getElementById('m-loss-real').textContent = 'Rs ' + realizedLoss.toLocaleString('en-IN', {minimumFractionDigits: 2});
+
+      // Performance stats metrics
+      var factor = realizedLoss > 0 ? (realizedProfit / realizedLoss) : (realizedProfit > 0 ? 'Inf' : '0.00');
+      document.getElementById('m-prof-factor').textContent = typeof factor === 'number' ? factor.toFixed(2) : factor;
+      document.getElementById('m-avg-win').textContent = wins > 0 ? 'Rs ' + (realizedProfit / wins).toFixed(2) : 'Rs 0.00';
+      document.getElementById('m-avg-loss').textContent = losses > 0 ? 'Rs ' + (realizedLoss / losses).toFixed(2) : 'Rs 0.00';
+
+      // Update Row 5 Order History
+      var orders = stats.order_history || [];
+      document.getElementById('ord-count-badge').textContent = orders.length + ' Orders';
+      renderOrderHistory(orders);
+
+      // System diagnostics updates
+      var regime = last.regime || 'NEUTRAL';
+      var score = parseFloat(last.regime_score || 0.5);
+      var banner = document.getElementById('regime-banner');
+      var pill = document.getElementById('regime-pill');
+      
+      banner.className = 'regime-banner rb-' + regime.toLowerCase();
+      pill.className = 'regime-pill rp-' + regime.toLowerCase();
+      pill.textContent = regime;
+      
+      document.getElementById('rg-score').textContent = Math.round(score * 100) + '%';
+      document.getElementById('rg-spy').textContent = regime === 'BULL' ? 'Uptrend' : regime === 'BEAR' ? 'Downtrend' : 'Range';
+      document.getElementById('rg-rsi').textContent = regime === 'BULL' ? '60-70' : regime === 'BEAR' ? '30-40' : '45-55';
+      document.getElementById('rg-vix').textContent = last.risk_status && last.risk_status.vix_level ? last.risk_status.vix_level : 'Normal';
+
+      // Regime Allocations
+      var allocs = {
+        BULL: {t1:60, t2:30, t3:10},
+        NEUTRAL: {t1:35, t2:40, t3:25},
+        BEAR: {t1:10, t2:30, t3:60},
+        CRASH: {t1:0, t2:0, t3:100}
+      }[regime] || {t1:35, t2:40, t3:25};
+
+      document.getElementById('al-t1').textContent = allocs.t1 + '%';
+      document.getElementById('al-t2').textContent = allocs.t2 + '%';
+      document.getElementById('al-t3').textContent = allocs.t3 + '%';
+      document.getElementById('ab-t1').style.width = allocs.t1 + '%';
+      document.getElementById('ab-t2').style.width = allocs.t2 + '%';
+      document.getElementById('ab-t3').style.width = allocs.t3 + '%';
+
+      // Health Diagnostics
+      if (totalUSD > 0) {
+        var alp = document.getElementById('alp-status');
+        alp.textContent = 'CONNECTED';
+        alp.style.color = 'var(--profit-green)';
+      }
+      
+      // Cycles today
+      var todayStr = new Date().toLocaleDateString('en-AU');
+      var todayCycles = data.filter(d => new Date(d.ts).toLocaleDateString('en-AU') === todayStr);
+      document.getElementById('cycles-today').textContent = todayCycles.length;
+
+      // Last Trade Action
+      if (last.signals > 0) {
+        document.getElementById('last-action').textContent = last.signals + ' approved signals';
+        document.getElementById('last-action').style.color = 'var(--profit-green)';
+      } else {
+        document.getElementById('last-action').textContent = 'No trade signals emitted';
+        document.getElementById('last-action').style.color = 'var(--text-muted)';
+      }
+      document.getElementById('last-action-time').textContent = new Date(last.ts).toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'}) + ' IST';
+
+      // Smart Scheduler Context
+      updateSchedulerText();
+
+      // Recent 8 cycles log
+      renderCycleLogs(data.slice(-8).reverse());
+    })
+    .catch(err => {
+      console.error(err);
+      document.getElementById('stx').textContent = 'Loading failed. Make sure the trading bot has completed a cycle.';
+      document.getElementById('alp-status').textContent = 'NO DATA';
+      document.getElementById('alp-status').style.color = 'var(--loss-red)';
+    });
+}
+
+function renderOpenPositions(positions) {
+  var body = document.getElementById('pos-body');
+  if(!positions || positions.length === 0) {
+    body.innerHTML = '<div class="empty">No open positions. Active scans run during market hours.</div>';
+    return;
+  }
+  var h = '<table class="tbl"><thead><tr>' + 
+          '<th>Ticker</th><th>Qty</th><th>Avg Buy</th><th>LTP</th><th>PnL (Unrealized)</th><th>Win %</th><th>Est. Sell</th><th>Verdict</th>' + 
+          '</tr></thead><tbody>';
+  positions.forEach(p => {
+    var pnl = parseFloat(p.unrealized_pnl || 0);
+    var pnlPct = parseFloat(p.pnl_pct || 0);
+    var cls = pnl >= 0 ? 'val-green' : 'val-red';
+    var sign = pnl >= 0 ? '+' : '';
+    var act = p.action || 'WAIT';
+    var actCls = pnl >= 0 ? 'pill-buy' : 'pill-wait';
+    var verdict = p.reason || 'Holding position';
+    
+    h += '<tr>';
+    h += '<td><span class="tkr-tag tkr-t' + (p.tier || 2) + '">' + p.ticker + '</span></td>';
+    h += '<td class="num-val">' + p.qty + '</td>';
+    h += '<td class="num-val">Rs ' + parseFloat(p.buy_price).toFixed(2) + '</td>';
+    h += '<td class="num-val">Rs ' + parseFloat(p.current_price).toFixed(2) + '</td>';
+    h += '<td class="num-val ' + cls + '">' + sign + 'Rs ' + pnl.toFixed(2) + ' (' + sign + pnlPct.toFixed(2) + '%)</td>';
+    h += '<td class="num-val" style="color:var(--text-muted-light);">' + parseFloat(p.win_probability).toFixed(0) + '%</td>';
+    h += '<td style="color:var(--text-muted-light);">' + (p.estimated_sell_date || '--') + '</td>';
+    h += '<td><span class="pill-action ' + (act === 'SELL_PROFIT' ? 'pill-buy' : act === 'HOLD_RISK' ? 'pill-sell' : 'pill-hold') + '">' + act + '</span></td>';
+    h += '</tr>';
+  });
+  body.innerHTML = h + '</tbody></table>';
+}
+
+function renderOrderHistory(orders) {
+  var body = document.getElementById('ord-body');
+  if(!orders || orders.length === 0) {
+    body.innerHTML = '<div class="empty">No trades recorded yet.</div>';
+    return;
+  }
+  var h = '<table class="tbl"><thead><tr>' +
+          '<th>Time</th><th>Action</th><th>Ticker</th><th>Qty</th><th>Price</th><th>Value</th><th>PnL (Realized)</th><th>Strategy/Reason</th>' +
+          '</tr></thead><tbody>';
+  orders.slice().reverse().forEach(o => {
+    var pnl = parseFloat(o.pnl || 0);
+    var sign = pnl >= 0 ? '+' : '';
+    var cls = pnl > 0 ? 'val-green' : pnl < 0 ? 'val-red' : '';
+    var timeStr = o.ts ? new Date(o.ts).toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'}) : '--';
+    
+    h += '<tr>';
+    h += '<td style="color:var(--text-muted);">' + timeStr + '</td>';
+    h += '<td><span class="pill-action ' + (o.event === 'BUY' ? 'pill-buy' : 'pill-sell') + '">' + o.event + '</span></td>';
+    h += '<td><span class="tkr-tag tkr-t2">' + o.ticker + '</span></td>';
+    h += '<td class="num-val">' + o.qty + '</td>';
+    h += '<td class="num-val">Rs ' + parseFloat(o.price || 0).toFixed(2) + '</td>';
+    h += '<td class="num-val">Rs ' + parseFloat(o.value || 0).toFixed(2) + '</td>';
+    h += '<td class="num-val ' + cls + '">' + (o.event === 'SELL' ? sign + 'Rs ' + pnl.toFixed(2) : '--') + '</td>';
+    h += '<td style="color:var(--text-muted-light); font-size:12px;">' + (o.reason || o.strategy || '--') + '</td>';
+    h += '</tr>';
+  });
+  body.innerHTML = h + '</tbody></table>';
+}
+
+function updateSchedulerText() {
+  var now = new Date();
+  var utcDay = now.getUTCDay();
+  var utcMin = now.getUTCHours()*60 + now.getUTCMinutes();
+  var openMin = 3*60+45, closeMin = 10*60, preMin = 3*60+30;
+  var isWeekend = utcDay === 0 || utcDay === 6;
+  var isOpen = !isWeekend && utcMin >= openMin && utcMin < closeMin;
+  var isPremarket = !isWeekend && utcMin >= preMin && utcMin < openMin;
+  
+  var mkt = document.getElementById('mkt-state');
+  var mktNext = document.getElementById('mkt-next');
+  var doing = document.getElementById('agent-doing');
+  var badge = document.getElementById('alp-status');
+
+  if (isWeekend) {
+    mkt.textContent = 'WEEKEND';
+    mkt.style.color = 'var(--text-muted)';
+    mktNext.textContent = 'Opens Monday 9:15 AM IST';
+    doing.innerHTML = '<span style="color:var(--text-muted)">The market is closed for the weekend.</span> The smart scheduler is currently sleeping. No active Claude API cycles or trade calls are being placed. Watchdog protection is still listening.';
+  } else if (!isOpen && !isPremarket) {
+    mkt.textContent = 'AFTER HOURS';
+    mkt.style.color = 'var(--text-muted)';
+    mktNext.textContent = 'Opens Tomorrow 9:15 AM IST';
+    doing.innerHTML = '<span style="color:var(--accent-amber)">Market closed.</span> Bot is sleeping until 9:00 AM IST tomorrow. Active risk monitoring and stop-loss enforcement on open positions will resume as soon as the session begins.';
+  } else if (isPremarket) {
+    mkt.textContent = 'PRE-MARKET';
+    mkt.style.color = 'var(--accent-blue)';
+    mktNext.textContent = 'Trades open 9:15 AM';
+    doing.innerHTML = '<span style="color:var(--accent-blue)">Pre-market session active.</span> Bot is scanning indices for high gap-up volatility candidates. Orders will be queued and placed once the trading window opens at 9:15 AM IST.';
+  } else {
+    mkt.textContent = 'MARKET ACTIVE';
+    mkt.style.color = 'var(--profit-green)';
+    mktNext.textContent = 'Scans run every 10-15 mins';
+    doing.innerHTML = '<span style="color:var(--profit-green)">Bot is actively scanning and trading.</span> Each cycle scores candidates across Tier 1, 2, and 3 using volume, RSI, and technical triggers, then asks the AI Council to vote and submit trades via Dhan.';
+  }
+}
+
+function renderCycleLogs(recent) {
+  var container = document.getElementById('cycle-log');
+  if(!recent || recent.length === 0) {
+    container.innerHTML = '<div style="color:var(--text-muted)">No cycles run yet.</div>';
+    return;
+  }
+  var html = recent.map(c => {
+    var t = new Date(c.ts).toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'});
+    var dt = new Date(c.ts).toLocaleDateString('en-US', {day:'2-digit', month:'short'});
+    var reg = c.regime || 'NEUTRAL';
+    var colorClass = reg === 'BULL' ? 'val-green' : reg === 'BEAR' ? 'val-red' : '';
+    return '<div style="padding:4px 0; border-bottom:1px solid rgba(255,255,255,0.02); display:flex; gap:12px;">' +
+           '<span style="color:var(--text-muted); min-width:75px;">' + dt + ' ' + t + '</span>' +
+           '<span style="min-width:65px;" class="' + colorClass + '">' + reg + '</span>' +
+           '<span style="min-width:100px; color:var(--text-muted-light);">Rs ' + parseFloat(c.total_usd || 0).toFixed(2) + '</span>' +
+           '<span style="color:var(--text-muted-light);">' + (c.signals || 0) + ' signals</span>' +
+           '</div>';
+  }).join('');
+  container.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+//  CHAT / PROMPT SECTION
+// ═══════════════════════════════════════════════════════════════════════════
+
+var CHAT_API = '/api/chat';
+var chatSending = false;
+
+// Set welcome message time
+document.getElementById('chat-welcome-time').textContent = new Date().toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'}) + ' IST';
+
+// Enter key handler
+document.getElementById('chat-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendChatMessage();
+  }
+});
+
+function sendQuickAction(text) {
+  document.getElementById('chat-input').value = text;
+  sendChatMessage();
+}
+
+function sendChatMessage() {
+  var input = document.getElementById('chat-input');
+  var message = input.value.trim();
+  if (!message || chatSending) return;
+
+  input.value = '';
+  chatSending = true;
+  document.getElementById('chat-send-btn').disabled = true;
+
+  // Add user message
+  appendChatMessage('user', message);
+
+  // Show typing indicator
+  document.getElementById('chat-typing').classList.add('show');
+  scrollChatToBottom();
+
+  // Send to API
+  fetch(CHAT_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: message })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    document.getElementById('chat-typing').classList.remove('show');
+    chatSending = false;
+    document.getElementById('chat-send-btn').disabled = false;
+
+    if (data.reply) {
+      appendChatMessage('bot', data.reply);
+    } else if (data.error) {
+      appendChatMessage('bot', '⚠️ Error: ' + data.error);
+    }
+
+    // If a trade was executed, refresh dashboard data
+    if (data.action && data.action.success) {
+      setTimeout(loadAll, 1000);
+    }
+
+    scrollChatToBottom();
+    input.focus();
+  })
+  .catch(function(err) {
+    document.getElementById('chat-typing').classList.remove('show');
+    chatSending = false;
+    document.getElementById('chat-send-btn').disabled = false;
+
+    // Check if chat server is running
+    appendChatMessage('bot', '⚠️ Could not reach the chat server.\n\nMake sure you\'re running:\n`py chat_server.py`\n\ninstead of `py -m http.server 3000`');
+    scrollChatToBottom();
+
+    // Update connection status
+    var statusEl = document.getElementById('chat-conn-status');
+    statusEl.innerHTML = '<span style="width:6px;height:6px;border-radius:50%;background:var(--loss-red);box-shadow:0 0 6px var(--loss-red);"></span><span style="color:var(--loss-red);">Disconnected</span>';
+    input.focus();
+  });
+}
+
+function appendChatMessage(role, text) {
+  var container = document.getElementById('chat-messages');
+  var div = document.createElement('div');
+  div.className = 'chat-msg ' + role;
+
+  var avatar = role === 'user' ? '👤' : '🤖';
+  var timeStr = new Date().toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'}) + ' IST';
+
+  // Simple markdown-like formatting
+  var formatted = formatChatText(text);
+
+  div.innerHTML =
+    '<div class="chat-avatar">' + avatar + '</div>' +
+    '<div>' +
+    '<div class="chat-bubble">' + formatted + '</div>' +
+    '<div class="chat-time">' + timeStr + '</div>' +
+    '</div>';
+
+  container.appendChild(div);
+  scrollChatToBottom();
+}
+
+function formatChatText(text) {
+  // Escape HTML first
+  var escaped = text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+  // Bold: **text**
+  escaped = escaped.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+  // Inline code: `text`
+  escaped = escaped.replace(/`([^`]+)`/g, '<code style="background:var(--bg-sub);padding:1px 5px;border-radius:3px;font-family:var(--font-mono);font-size:12px;">$1</code>');
+
+  // Green values (positive Rs amounts)
+  escaped = escaped.replace(/(Rs\s*[+]\s*[\d,.]+)/g, '<span class="val-green">$1</span>');
+
+  // Red values (negative Rs amounts)
+  escaped = escaped.replace(/(Rs\s*-\s*[\d,.]+)/g, '<span class="val-red">$1</span>');
+
+  // Bullet points
+  escaped = escaped.replace(/^[•·]\s*/gm, '&bull; ');
+
+  return escaped;
+}
+
+function scrollChatToBottom() {
+  var container = document.getElementById('chat-messages');
+  setTimeout(function() {
+    container.scrollTop = container.scrollHeight;
+  }, 50);
+}
+</script>
+</body>
+</html>
